@@ -1,0 +1,38 @@
+{% extends 'master.html' %}
+{% block body %}
+    <form action="{% url 'register' %}" method="post" enctype="multipart/form-data" >
+    {% csrf_token %}
+
+    
+        <div class="mb-3">
+  <label for="formGroupExampleInput" class="form-label">User Name</label>
+  <input type="text" class="form-control" name="username" id="formGroupExampleInput" placeholder="Enter the username">
+</div>
+
+  <div class="form-group row">
+    <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
+    <div class="col-sm-10">
+      <input type="email"  id="staticEmail" name="email" placeholder="enter your password">
+    </div>
+  </div>
+  <div class="form-group row">
+    <label for="inputPassword" class="col-sm-2 col-form-label">Password</label>
+    <div class="col-sm-10">
+      <input type="password" class="form-control" name="password" id="inputPassword" placeholder="Enter your Password">
+    </div>
+  </div>
+  <div class="form-group row">
+    <label for="inputPassword" class="col-sm-2 col-form-label">Confirm Password</label>
+    <div class="col-sm-10">
+      <input type="password" class="form-control" name="cpassword" id="inputPassword" placeholder="Re-Type your Password">
+    </div>
+  </div>
+
+  <!-- <a class="btn btn-info" >SUBMIT</a> -->
+   <button type="submit">submit</button>
+  <a href="{% url 'login' %}">Login Page</a>
+
+  </form>
+
+
+{% endblock %}

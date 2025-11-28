@@ -1,0 +1,31 @@
+{% extends 'master.html' %}
+{% block body %}
+    <a href="{% url 'sample' %}">sample</a>
+    <a href="{% url 'logout' %}">logout</a>
+
+        <form action="{% url 'result' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+  <label for="formGroupExampleInput" class="form-label">Movie Name</label>
+  <input type="text" class="form-control" name="moviename" id="formGroupExampleInput" placeholder="Enter the Movie name">
+</div>
+            <div class="form-floating">
+  <textarea class="form-control" placeholder="Enter the description for the movie" name="desc" id="floatingTextarea"  style="height: 100px;"></textarea>
+  <label for="floatingTextarea">Description</label>
+</div>
+ 
+<div class="mb-3">
+  <label for="formFile" class="form-label">upload the movie image</label>
+  <input class="form-control" name="image" type="file" id="formFile">
+</div>
+<a href="#" class="btn btn-info">
+    <button type="submit">SUBMIT</button>
+</a>
+
+
+
+            
+        </form>
+{% endblock %}
+

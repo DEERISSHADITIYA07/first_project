@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{% url 'update' data.id %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="moviename" placeholder="enter moviename" value="{{ data.moviename }}" required>
+        <input type="textbox" name="desc" placeholder="enter Description" value="{{ data.desc }}" required>
+        <img src="{{ data.image.url }}" alt="image" width="100" height="100">
+        <input type="file" name="image" value="{{ data.image.url }}">
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
